@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,6 +18,9 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- Matches the viewport the engine injects at runtime, so the pre-load
+       window and the loaded app agree. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="A small one-screen weather app: current conditions and a 7-day outlook.">
 
   <!-- iOS meta tags & icons -->
@@ -33,6 +36,19 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <!-- Static fallback, shown until the engine paints the first frame and
+       left in place when the engine never starts (JavaScript off, or the
+       CanvasKit CDN unreachable). English because it is the app's fallback
+       language; the engine replaces the lang attribute at runtime. -->
+  <noscript>
+    <style>#loading { display: none; }</style>
+    <p style="margin: 2rem; font-family: sans-serif; text-align: center;">
+      Sunspell needs JavaScript to run. Enable JavaScript and reload the page.
+    </p>
+  </noscript>
+  <div id="loading" style="margin: 2rem; font-family: sans-serif; text-align: center;">
+    Loading Sunspell, please wait.
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -42,5 +58,17 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // The engine fires flutter-first-frame once the first frame is painted.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+    // If the engine never starts, say so instead of waiting forever.
+    setTimeout(function () {
+      var el = document.getElementById('loading');
+      if (el) el.textContent = 'Still loading. If this message stays, the app could not start. Check the connection and reload the page.';
+    }, 15000);
+  </script>
 </body>
 </html>
